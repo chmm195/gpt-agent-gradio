@@ -130,9 +130,7 @@ def get_all_conversation_names():
     data = _load_json('chat_cache.json')
     if data is not None:
         # 获取所有对话名称并添加到列表中
-        global history_list
-        history_list = list(data.keys())
-        return history_list
+        return list(data.keys())
     else:
         print("JSON 文件不存在。")
         return ["New chat(1)"]
@@ -293,12 +291,8 @@ def insert_with_numbered_duplicates(lst:list, item:str):
 
    lst.insert(0, new_item)
 
-def rename_duplicates(#lst
-                      ):
+def rename_duplicates(lst:list):
     if os.path.isfile('chat_cache.json'):
-        global history_list
-        lst = history_list
-
         count_dict = {}  # 创建一个字典用于记录元素出现的次数
 
         for i in range(len(lst)):

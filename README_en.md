@@ -4,6 +4,14 @@
 
 Build an AI assistant with Azure OpenAI or OpenAI, Gradio, and an integrated retrieval pipeline for chat, knowledge-base Q&A, image generation, and web search.
 
+## Preview
+
+> The mockups below illustrate the app's layout and are not live screenshots.
+
+![Chat interface mockup](icon/ui_mockup_chat.svg)
+
+![DALL·E image generation mockup](icon/ui_mockup_dalle.svg)
+
 ## Features
 
 - 🤖 Multi-turn chat interface
@@ -58,6 +66,10 @@ http://127.0.0.1:7860
 If Git is not available, download the latest release package, extract it, configure the environment variables as described above, and run `Run.bat`.
 
 > The default login credentials are `admin` / `123456` unless you change them.
+
+## Architecture
+
+![GPT-Agent architecture diagram](icon/architecture.svg)
 
 ## Notes
 

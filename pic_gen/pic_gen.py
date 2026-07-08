@@ -90,18 +90,10 @@ def generate_dall3_image(prompt:str,
     # Convert the response to a JSON object
     json_response = json.loads(result.model_dump_json())
 
-    # Set the directory for the stored image
-    # 如果不存在 r'.\output\pic' 路径，就创建它
-    try:
-        image_dir = os.path.join(os.curdir, r'.\output\pic')
-    except:
-        os.makedirs(image_dir)
-        image_dir = os.path.join(os.curdir, r'.\output\pic')
-
-
-    # If the directory doesn't exist, create it
-    if not os.path.isdir(image_dir):
-        os.mkdir(image_dir)
+    # Set the directory for the stored image, creating it (and any
+    # missing parent directories) if it doesn't exist yet
+    image_dir = os.path.join(os.curdir, 'output', 'pic')
+    os.makedirs(image_dir, exist_ok=True)
 
     # Initialize the image path (note the filetype should be png)
     # 检查名称是否重复，如果重复，则加入数字(i)后缀，并创建新名称

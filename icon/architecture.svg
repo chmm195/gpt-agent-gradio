@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a93a6"/>
+    </marker>
+  </defs>
+
+  <!-- Web UI -->
+  <rect x="330" y="16" width="300" height="56" rx="10" fill="#2f6fed" />
+  <text x="480" y="50" text-anchor="middle" font-size="20" font-weight="600" fill="#ffffff">Gradio Web UI</text>
+
+  <!-- connectors: UI -> 4 feature cards (card centers: 140, 380, 620, 860; card top y=136; UI bottom y=72) -->
+  <path d="M400,72 L140,132" stroke="#8a93a6" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M450,72 L380,132" stroke="#8a93a6" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M510,72 L620,132" stroke="#8a93a6" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M560,72 L860,132" stroke="#8a93a6" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Feature cards (y=136..228, width 220, centers at 140/380/620/860) -->
+  <g>
+    <rect x="30" y="136" width="220" height="92" rx="10" fill="#f4f6fb" stroke="#d7dce5" stroke-width="1.5"/>
+    <text x="140" y="172" text-anchor="middle" font-size="26">💬</text>
+    <text x="140" y="200" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2937">Multi-turn Chat</text>
+  </g>
+
+  <g>
+    <rect x="270" y="136" width="220" height="92" rx="10" fill="#f4f6fb" stroke="#d7dce5" stroke-width="1.5"/>
+    <text x="380" y="172" text-anchor="middle" font-size="26">📚</text>
+    <text x="380" y="200" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2937">Knowledge Base (RAG)</text>
+  </g>
+
+  <g>
+    <rect x="510" y="136" width="220" height="92" rx="10" fill="#f4f6fb" stroke="#d7dce5" stroke-width="1.5"/>
+    <text x="620" y="172" text-anchor="middle" font-size="26">🖼</text>
+    <text x="620" y="200" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2937">DALL·E 3 Image Gen</text>
+  </g>
+
+  <g>
+    <rect x="750" y="136" width="220" height="92" rx="10" fill="#f4f6fb" stroke="#d7dce5" stroke-width="1.5"/>
+    <text x="860" y="172" text-anchor="middle" font-size="26">🔍</text>
+    <text x="860" y="200" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2937">Web Search</text>
+  </g>
+
+  <!-- connectors: 4 feature cards -> 2 backend boxes -->
+  <path d="M140,228 L220,300" stroke="#8a93a6" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M380,228 L300,300" stroke="#8a93a6" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M620,228 L700,300" stroke="#8a93a6" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M860,228 L780,300" stroke="#8a93a6" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Backend row -->
+  <rect x="60" y="304" width="360" height="76" rx="10" fill="#12b886" />
+  <text x="240" y="336" text-anchor="middle" font-size="16" font-weight="600" fill="#ffffff">Azure OpenAI / OpenAI</text>
+  <text x="240" y="358" text-anchor="middle" font-size="12" fill="#e7fbf4">Chat &amp; DALL·E 3 models</text>
+
+  <rect x="540" y="304" width="360" height="76" rx="10" fill="#7c4dff" />
+  <text x="720" y="336" text-anchor="middle" font-size="16" font-weight="600" fill="#ffffff">Hugging Face / Ollama</text>
+  <text x="720" y="358" text-anchor="middle" font-size="12" fill="#efe9ff">Local embedding &amp; chat models</text>
+
+  <text x="480" y="430" text-anchor="middle" font-size="13" fill="#6b7280">Knowledge base content is chunked, embedded, and stored in a local vector store for hybrid retrieval + reranking.</text>
+</svg>

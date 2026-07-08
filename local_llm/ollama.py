@@ -80,10 +80,16 @@ def get_ollama_model_list(url:str = 'http://localhost:11434/api/tags'):
     获取标签列表
     Args:
         url: Ollama 的API地址，默认为 http://localhost:11434/api/tags
+    Returns:
+        模型名称列表；若 Ollama 服务不可达，返回空列表而不是抛出异常。
     """
-    response = requests.get(url)
-    tags = response.json()
+    try:
+        response = requests.get(url, timeout=3)
+        response.raise_for_status()
+        tags = response.json()
+    except requests.exceptions.RequestException:
+        return []
 
     # 获取所有模型的名称
-    model_list = [model['name'] for model in tags['models']]
+    model_list = [model['name'] for model in tags.get('models', [])]
     return model_list

@@ -182,7 +182,7 @@ with gr.Blocks(title="GPT-Gradio-Agent",
                                            value="Ollama",
                                            interactive=True)
                 model_choice = gr.Radio(choices=ollama_chat_model,
-                                        value=ollama_chat_model[0],
+                                        value=ollama_chat_model[0] if ollama_chat_model else None,
                                         label=i18n("Model"),
                                         info=i18n("Model info"),
                                         interactive=True)
@@ -207,7 +207,7 @@ with gr.Blocks(title="GPT-Gradio-Agent",
                                     ),gr.Checkbox(visible=True)
                             elif evt.value == 'Ollama':
                                 return gr.Dropdown(choices=ollama_chat_model,
-                                                   value=ollama_chat_model[0]
+                                                   value=ollama_chat_model[0] if ollama_chat_model else None
                                     ),gr.Checkbox(value=False,visible=False)
                         chat_model_type.select(get_chat_model_select,outputs=[model_choice,if_agent_mode])
                     agent_tools_list = gr.CheckboxGroup(choices=tools,

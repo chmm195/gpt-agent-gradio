@@ -1,4 +1,4 @@
-# GPT-Gradio-Agent
+# GPT-Agent
 
 [中文文档](README_zh-cn.md) | **English**
 
@@ -44,7 +44,7 @@ Copy `.env_example` to `.env` and update the values:
 Start the app with:
 
 ```bash
-python GPT-Gradio-Agent.py
+python gpt-agent.py
 ```
 
 Then open the local URL shown in the terminal, usually:

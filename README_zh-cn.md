@@ -1,4 +1,4 @@
-# GPT-Gradio-Agent
+# GPT-Agent
 
 **中文文档** | [English](README.md)
 
@@ -44,7 +44,7 @@ pip install -r requirements.txt
 在终端中执行：
 
 ```bash
-python GPT-Gradio-Agent.py
+python gpt-agent.py
 ```
 
 随后打开终端中显示的本地地址，通常为：

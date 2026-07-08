@@ -45,6 +45,18 @@ def list_vali_check(my_list:list):
     return last_element
 
 # ---------- Local storage of chat logs ----------
+def _load_json(path, encoding='utf-8'):
+    '''Load and parse a JSON file. Returns None if the file does not exist.'''
+    if not os.path.isfile(path):
+        return None
+    with open(path, 'r', encoding=encoding) as file:
+        return json.load(file)
+
+def _save_json(path, data, encoding='utf-8'):
+    '''Serialize data as JSON and write it to path.'''
+    with open(path, 'w', encoding=encoding) as file:
+        json.dump(data, file, ensure_ascii=False, indent=4)
+
 def json_to_list(json_data):
     '''Convert the json object to a list'''
     lst = json.loads(json_data)
@@ -115,14 +127,8 @@ def get_all_conversation_names():
     '''
     获取 Json 文件中所有对话的名称，并返回一个列表用于初始化 Radio
     '''
-    filename = 'chat_cache.json'
-
-    # 检查 JSON 文件是否存在
-    if os.path.isfile(filename):
-        # 如果文件存在，则读取文件内容并解析为字典
-        with open(filename, 'r', encoding='gb18030') as file:
-            data = json.load(file)
-        
+    data = _load_json('chat_cache.json')
+    if data is not None:
         # 获取所有对话名称并添加到列表中
         global history_list
         history_list = list(data.keys())
@@ -135,63 +141,43 @@ def get_last_conversation_content():
     '''
     用于获取 Json 文件中的最后一个对话的对话内容（最新保存的放在最后），用于初始化chatbot
     '''
-    filename = 'chat_cache.json'
-
-    # 检查 JSON 文件是否存在
-    if os.path.isfile(filename):
-        # 如果文件存在，则读取文件内容并解析为字典
-        with open(filename, 'r', encoding='gb18030') as file:
-            data = json.load(file)
-        
+    data = _load_json('chat_cache.json')
+    if data is not None:
         # 获取最后一个对话的内容
         last_name = list(data.keys())[-1]
-        last_content = data[last_name]
-        return last_content
+        return data[last_name]
     else:
         print("JSON 文件不存在。")
         return []
-    
+
 def get_last_conversation_name():
     '''
     用于获取 Json 文件中的最后一个对话的对话名称（最新保存的放在最后），用于初始化chat_name。
     如果 `chat_cache.json` 不存在，则创建它。
     '''
     filename = 'chat_cache.json'
-
-    # 检查 JSON 文件是否存在
-    if os.path.isfile(filename):
-        # 如果文件存在，则读取文件内容并解析为字典
-        with open(filename, 'r', encoding='gb18030') as file:
-            data = json.load(file)
-        
+    data = _load_json(filename)
+    if data is not None:
         # 获取最后一个对话的内容
-        last_name = list(data.keys())[-1]
-        return last_name
+        return list(data.keys())[-1]
     else:
         print("JSON 文件不存在。")
         data = {
             "New chat(1)": []
         }
         # 将新的字典转换为 JSON 格式并写入文件
-        with open(filename, 'w', encoding='gb18030') as file:
-            json.dump(data, file, ensure_ascii=False, indent=4)
-        last_name = list(data.keys())[-1]
-        return last_name
-    
+        _save_json(filename, data)
+        return list(data.keys())[-1]
+
 def get_selected_conversation_content(name:str,
                                       filename = 'chat_cache.json'):
     '''
     用于获取 Json 文件中的指定对话名称的对话内容，用于更新chatbot
     '''
-    # 检查 JSON 文件是否存在
-    if os.path.isfile(filename):
-        # 如果文件存在，则读取文件内容并解析为字典
-        with open(filename, 'r', encoding='gb18030') as file:
-            data = json.load(file)
-        
+    data = _load_json(filename)
+    if data is not None:
         # 获取指定对话的内容
-        selected_content = data[name]
-        return selected_content
+        return data[name]
     else:
         print("JSON 文件不存在。")
         return []
@@ -201,15 +187,7 @@ def add_conversation_to_json(name:str, conversation:list[list]):
     用于添加对话时，保存当前的对话内容（May changed in future）和名称保存入json中，并创建一个新对话
     '''
     filename = 'chat_cache.json'
-
-    # 检查 JSON 文件是否存在
-    if os.path.isfile(filename):
-        # 如果文件已存在，则读取文件内容并解析为字典
-        with open(filename, 'r', encoding='gb18030') as file:
-            data = json.load(file)
-    else:
-        # 如果文件不存在，则创建一个新的字典
-        data = {}
+    data = _load_json(filename) or {}
 
     # 将对话名称和对话内容添加到字典中
     data[name] = conversation
@@ -229,47 +207,25 @@ def add_conversation_to_json(name:str, conversation:list[list]):
     else:
         data[new] = []
 
-    # 将更新后的字典转换为 JSON 格式
-    json_data = json.dumps(data, ensure_ascii=False, indent=4)
-
-    # 将 JSON 数据写入文件
-    with open(filename, 'w', encoding='gb18030') as file:
-        file.write(json_data)
+    _save_json(filename, data)
 
 def update_conversation_to_json(name:str, conversation:list[list]):
     '''
     对话内容更新时，将更新的内容保存入json中
     '''
     filename = 'chat_cache.json'
-
-    # 检查 JSON 文件是否存在
-    if os.path.isfile(filename):
-        # 如果文件已存在，则读取文件内容并解析为字典
-        with open(filename, 'r', encoding='gb18030') as file:
-            data = json.load(file)
-    else:
-        # 如果文件不存在，则创建一个新的字典
-        data = {}
+    data = _load_json(filename) or {}
 
     # 将对话名称和对话内容添加到字典中
     data[name] = conversation
 
-    # 将更新后的字典转换为 JSON 格式
-    json_data = json.dumps(data, ensure_ascii=False, indent=4)
-
-    # 将 JSON 数据写入文件
-    with open(filename, 'w', encoding='gb18030') as file:
-        file.write(json_data)
+    _save_json(filename, data)
 
 def delete_conversation_from_json(name):
     filename = 'chat_cache.json'
+    data = _load_json(filename)
 
-    # 检查 JSON 文件是否存在
-    if os.path.isfile(filename):
-        # 如果文件存在，则读取文件内容并解析为字典
-        with open(filename, 'r', encoding='gb18030') as file:
-            data = json.load(file)
-        
+    if data is not None:
         if len(data) == 1:
             raise gr.Error("This conversation is already the last one.（该对话已经是最后一个。）")
 
@@ -281,25 +237,16 @@ def delete_conversation_from_json(name):
             print(f"对话 '{name}' 已成功删除。")
         else:
             print(f"对话 '{name}' 不存在。")
-        
-        # 将更新后的字典转换为 JSON 格式
-        json_data = json.dumps(data, ensure_ascii=False, indent=4)
 
-        # 将 JSON 数据写入文件
-        with open(filename, 'w', encoding='gb18030') as file:
-            file.write(json_data)
+        _save_json(filename, data)
     else:
         print("JSON 文件不存在。")
 
 def modify_conversation_name(old_name, new_name):
     filename = 'chat_cache.json'
+    data = _load_json(filename)
 
-    # 检查 JSON 文件是否存在
-    if os.path.isfile(filename):
-        # 如果文件存在，则读取文件内容并解析为字典
-        with open(filename, 'r', encoding='gb18030') as file:
-            data = json.load(file)
-        
+    if data is not None:
         # 检查要修改的对话名称是否存在于字典中
         if old_name in data:
             # 判断新名称是否与旧名称相同
@@ -317,12 +264,7 @@ def modify_conversation_name(old_name, new_name):
                 data[new_name] = data.pop(old_name)
                 print(f"对话名称 '{old_name}' 已成功修改为 '{new_name}'。")
 
-                # 将更新后的字典转换为 JSON 格式
-                json_data = json.dumps(data, ensure_ascii=False, indent=4)
-
-                # 将 JSON 数据写入文件
-                with open(filename, 'w', encoding='gb18030') as file:
-                    file.write(json_data)
+                _save_json(filename, data)
                 return gr.Textbox(value=new_name)
         else:
             print(f"对话名称 '{old_name}' 不存在。")
@@ -392,68 +334,46 @@ def save_all_settings(*args) -> None :
     filename = 'chat_config.json'
     variable_list = ["chat_name","System_Prompt","Context_length","Temperature",
                      "max_tokens","top_p","frequency_penalty","presence_penalty"]
-    
-    # 检查 JSON 文件是否存在
-    if os.path.isfile(filename):
-        # 如果文件已存在，则读取文件内容并解析为字典
-        with open(filename, 'r', encoding='gb18030') as file:
-            data = json.load(file)
-            
-    else:
-        # 如果文件不存在，则创建一个新的字典
-        data = {}
+
+    data = _load_json(filename) or {}
 
     # 先把 chat_name 拿出来
     chat_name = args[0]
 
     # 以 chat_name 为键，创建一个字典用于保存当前对话的设置
     chat_config = {}
-    
+
     # 将 variable_list 作为键， args 为值，保存到 chat_config 字典中
     for i in range(len(variable_list)):
         chat_config[variable_list[i]] = args[i]
-    
+
     # 删除掉重复的 chat_name
     del chat_config["chat_name"]
 
     # 将 chat_config 字典添加到 data 字典中
     data[chat_name] = chat_config
-    
-    # 将更新后的 data 字典转换为 JSON 格式
-    json_data = json.dumps(data, ensure_ascii=False, indent=4)
-    
-    # 将 JSON 数据写入文件
-    with open(filename, 'w', encoding='gb18030') as file:
-        file.write(json_data)
+
+    _save_json(filename, data)
 
 
 def modify_chat_name_in_settings(old_name, new_name,filename = 'chat_config.json'):
     '''
     将 chat_name 修改为新的名称
     '''
-    # 检查 JSON 文件是否存在
-    if os.path.isfile(filename):
-        # 如果文件存在，则读取文件内容并解析为字典
-        with open(filename, 'r', encoding='gb18030') as file:
-            data = json.load(file)
-        
+    data = _load_json(filename)
+    if data is not None:
         # 检查要修改的 chat_name 是否存在于字典中
-            if old_name in data:
-                # 判断新名称是否与旧名称相同
-                if new_name in data:
-                    # 相同，则不改
-                    return
-                else:
-                    # 不相同，则替换 chat_name
-                    data[new_name] = data.pop(old_name)
-                    gr.Info("Chat name has been changed!(对话名称已更改！)")
-                    
-                    # 将更新后的 data 字典保存入 JSON
-                    json_data = json.dumps(data, ensure_ascii=False, indent=4)
-                    
-                    # 将 JSON 数据写入文件
-                    with open(filename, 'w', encoding='gb18030') as file:
-                        file.write(json_data)
+        if old_name in data:
+            # 判断新名称是否与旧名称相同
+            if new_name in data:
+                # 相同，则不改
+                return
+            else:
+                # 不相同，则替换 chat_name
+                data[new_name] = data.pop(old_name)
+                gr.Info("Chat name has been changed!(对话名称已更改！)")
+
+                _save_json(filename, data)
 
 
 def delete_chat_settings_in_config(name,filename = 'chat_config.json'):
@@ -464,21 +384,12 @@ def delete_chat_settings_in_config(name,filename = 'chat_config.json'):
         name (str): 要删除的对话名称
         filename (str, optional): chat_config.json 的路径. Defaults to 'chat_config.json'.
     '''
-    # 检查 JSON 文件是否存在
-    if os.path.isfile(filename):
-        # 如果文件存在，则读取文件内容并解析为字典
-        with open(filename, 'r', encoding='gb18030') as file:
-            data = json.load(file)
-            
+    data = _load_json(filename)
+    if data is not None:
         # 检查要删除的对话名称是否存在于字典中
-            if name in data:
-                # 从字典中删除对应的键值对
-                del data[name]
-                print(f"对话 '{name}' 的设置已成功删除。")
-                
-                # 将更新后的 data 字典保存入 JSON
-                json_data = json.dumps(data, ensure_ascii=False, indent=4)
-                
-                # 将 JSON 数据写入文件
-                with open(filename, 'w', encoding='gb18030') as file:
-                    file.write(json_data)
+        if name in data:
+            # 从字典中删除对应的键值对
+            del data[name]
+            print(f"对话 '{name}' 的设置已成功删除。")
+
+            _save_json(filename, data)

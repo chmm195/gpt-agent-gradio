@@ -45,10 +45,10 @@ def create_llm(model_type:Literal["OpenAI","Ollama"],
 
 
 class CommonAgent:
-    def __init__(self, llm,tools:list, agent_kwargs={}):
+    def __init__(self, llm,tools:list, agent_kwargs:dict=None):
         self.llm = llm
         self.tools = tools
-        self.agent_kwargs = agent_kwargs
+        self.agent_kwargs = agent_kwargs or {}
         
         self.tools_choose_prompt = self.init_tools_choose_prompt()
         self.main_sys_prompt = self.init_main_sys_prompt()

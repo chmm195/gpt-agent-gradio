@@ -1,25 +1,25 @@
 # GPT-Agent
 
-[中文文档](README_zh-cn.md) | **English**
+**中文文档** | [English](README_en.md)
 
-Build a conversational AI assistant with Azure OpenAI or OpenAI, Gradio, and a built-in retrieval pipeline for document-based question answering.
+使用 Azure OpenAI 或 OpenAI、Gradio 以及内置的检索流程，构建一个可用于聊天、知识库问答、图片生成和网页搜索的智能助手。
 
-## Features
+## 功能特点
 
-- 🤖 Chat interface with multi-turn conversation support
-- 🔧 Flexible configuration for model, prompts, and retrieval options
-- 📚 Knowledge base management with retrieval-augmented generation (RAG)
-- 👓 Hybrid retrieval, reranking, and targeted file search
-- 🖼 Image generation with DALL·E 3
-- 🔍 Web search integration with history support
-- 🖥 Local embedding and chat options using Hugging Face and Ollama
-- 📦 Portable package support for quick deployment
+- 🤖 支持多轮对话的聊天界面
+- 🔧 可灵活配置模型、提示词和检索参数
+- 📚 支持知识库管理与检索增强生成（RAG）
+- 👓 支持混合检索、重排序和指定文件检索
+- 🖼 支持 DALL·E 3 图像生成
+- 🔍 支持网页搜索，并保留历史记录
+- 🖥 支持使用 Hugging Face 与 Ollama 进行本地 embedding 和聊天
+- 📦 提供便携包，便于快速部署
 
-## Quick Start
+## 快速开始
 
-### 1. Install dependencies
+### 1. 安装依赖
 
-Clone the repository and install the required Python packages:
+克隆仓库并安装所需 Python 包：
 
 ```bash
 git clone https://github.com/chmm195/gpt-agent-gradio.git
@@ -27,41 +27,41 @@ cd gpt-agent-gradio
 pip install -r requirements.txt
 ```
 
-### 2. Configure environment variables
+### 2. 配置环境变量
 
-Copy `.env_example` to `.env` and update the values:
+复制 `.env_example` 为 `.env`，并填写以下变量：
 
-- `AZURE_OAI_KEY`: Azure OpenAI API key
-- `AZURE_OAI_ENDPOINT`: Azure OpenAI endpoint
-- `API_VERSION`: API version for Azure OpenAI
-- `API_TYPE`: set to Azure OpenAI
-- Optional: `BING_SUBSCRIPTION_KEY` for web search features
+- `AZURE_OAI_KEY`：Azure OpenAI 的 API Key
+- `AZURE_OAI_ENDPOINT`：Azure OpenAI 的终结点
+- `API_VERSION`：Azure OpenAI 使用的 API 版本
+- `API_TYPE`：设置为 Azure OpenAI
+- 可选：`BING_SUBSCRIPTION_KEY`，用于开启网页搜索功能
 
-> For DALL·E 3, use a deployment name matching the model name, such as `dall-e-3`.
+> 如果使用 DALL·E 3，请确保部署名称与模型名称一致，例如 `dall-e-3`。
 
-### 3. Run the application
+### 3. 运行程序
 
-Start the app with:
+在终端中执行：
 
 ```bash
 python gpt-agent.py
 ```
 
-Then open the local URL shown in the terminal, usually:
+随后打开终端中显示的本地地址，通常为：
 
 ```text
 http://127.0.0.1:7860
 ```
 
-## Portable Release
+## 便携版使用方式
 
-If Git is not available, download the latest release package, extract it, configure the environment variables as described above, and run `Run.bat`.
+如果没有安装 Git，可以下载最新发布包并解压。配置好环境变量后，双击 `run.bat` 即可启动应用。
 
-> Default login credentials are `admin` / `123456` unless you change them.
+> 默认登录账号为 `admin`，密码为 `123456`，如需修改请自行调整。
 
-## Project Notes
+## 使用说明
 
-- The knowledge base can be created and managed from the interface.
-- Embedding settings should be chosen carefully, especially when a knowledge base already contains vectors.
-- The application supports both cloud-based and local deployment paths depending on your environment.
+- 可以通过界面创建和管理知识库。
+- 在已有知识库中更换 embedding 模型时，应谨慎处理，避免出现向量维度不一致的问题。
+- 本项目同时支持云端部署和本地部署，可根据实际环境选择。
 
